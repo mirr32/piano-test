@@ -4,7 +4,7 @@ export type Clef = 'treble' | 'bass';
 export type Mode = Clef | 'mix';
 
 export interface ClefDef {
-  d: string;
+  glyphPath: string;
   shift: number;
   octave: number;
   sigX: number;
@@ -30,8 +30,8 @@ export interface BlackKeyDef {
 // shift: 音符の位置のずれ / octave: 鳴らす音の高さ / sigX: 調号の書き始め / sigShift: 調号の位置のずれ
 // ト音記号は ド4〜ド5、ヘ音記号は ド3〜ド4（真ん中のド）
 export const CLEFS: Record<Clef, ClefDef> = {
-  treble: { d: G_CLEF, shift: 0, octave: 1, sigX: 70, sigShift: 0, name: 'ト音記号' },
-  bass: { d: F_CLEF, shift: 5, octave: 0.5, sigX: 76, sigShift: -2, name: 'ヘ音記号' },
+  treble: { glyphPath: G_CLEF, shift: 0, octave: 1, sigX: 70, sigShift: 0, name: 'ト音記号' },
+  bass: { glyphPath: F_CLEF, shift: 5, octave: 0.5, sigX: 76, sigShift: -2, name: 'ヘ音記号' },
 };
 
 export const MODES: readonly Mode[] = ['treble', 'bass', 'mix'];

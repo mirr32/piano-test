@@ -4,13 +4,13 @@ import { WHITE_SEMI } from '../src/lib/notes2.js';
 
 describe('targetSemi', () => {
   it('調号なしは白鍵の半音数', () => {
-    expect(targetSemi({ clef: 'treble', n: 0, key: 0, acc: 0 })).toBe(0);  // 低いド
-    expect(targetSemi({ clef: 'treble', n: 7, key: 0, acc: 0 })).toBe(12); // 高いド
+    expect(targetSemi({ clef: 'treble', noteIndex: 0, key: 0, accidental: 0 })).toBe(0);  // 低いド
+    expect(targetSemi({ clef: 'treble', noteIndex: 7, key: 0, accidental: 0 })).toBe(12); // 高いド
   });
 
   it('♯がつくと+1、♭がつくと-1', () => {
-    expect(targetSemi({ clef: 'treble', n: 3, key: 1, acc: 1 })).toBe(WHITE_SEMI[3] + 1); // ファ♯
-    expect(targetSemi({ clef: 'treble', n: 6, key: -1, acc: -1 })).toBe(WHITE_SEMI[6] - 1); // シ♭
+    expect(targetSemi({ clef: 'treble', noteIndex: 3, key: 1, accidental: 1 })).toBe(WHITE_SEMI[3] + 1); // ファ♯
+    expect(targetSemi({ clef: 'treble', noteIndex: 6, key: -1, accidental: -1 })).toBe(WHITE_SEMI[6] - 1); // シ♭
   });
 });
 

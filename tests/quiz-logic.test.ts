@@ -17,7 +17,7 @@ describe('pickRandomNote', () => {
 
   it('clef の判定は rng() > 0.5 で treble になる', () => {
     const values = [0.1, 0.5, 0.5001, 0.9];
-    const clefs = values.map((v) => pickRandomNote(() => v).clef);
+    const clefs = values.map((value) => pickRandomNote(() => value).clef);
     expect(clefs).toEqual(['bass', 'bass', 'treble', 'treble']);
   });
 
