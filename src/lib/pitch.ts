@@ -1,41 +1,41 @@
 import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, type Clef } from './notes2.js';
-import { symOf } from './accidentals.js';
+import { symbolOf } from './accidentals.js';
 import type { Question } from './staff2.js';
 
-export const targetSemi = (q: Question): number => {
-  return WHITE_SEMI[q.n] + q.acc;
+export const targetSemi = (question: Question): number => {
+  return WHITE_SEMI[question.noteIndex] + question.accidental;
 };
 
 export const freqOf = (clef: Clef, semi: number): number => {
   return 261.63 * Math.pow(2, semi / 12) * CLEFS[clef].octave;
 };
 
-export const fullName = (i: number): string => {
-  return NOTES[i].long || NOTES[i].name;
+export const fullName = (index: number): string => {
+  return NOTES[index].long || NOTES[index].name;
 };
 
-export const shortName = (i: number): string => {
-  return NOTES[i].short || NOTES[i].name;
+export const shortName = (index: number): string => {
+  return NOTES[index].short || NOTES[index].name;
 };
 
 // 問題の音の名前（♯・♭がつくときは「ファ♯」のように）
-export const qName = (q: Question): string => {
-  return q.acc ? NOTES[q.n].name + symOf(q.acc) : fullName(q.n);
+export const qName = (question: Question): string => {
+  return question.accidental ? NOTES[question.noteIndex].name + symbolOf(question.accidental) : fullName(question.noteIndex);
 };
 
-export const qLabel = (q: Question): string => {
-  return q.acc ? NOTES[q.n].name + symOf(q.acc) : shortName(q.n);
+export const qLabel = (question: Question): string => {
+  return question.accidental ? NOTES[question.noteIndex].name + symbolOf(question.accidental) : shortName(question.noteIndex);
 };
 
 // 押した鍵盤の名前（黒鍵は、調号が♭なら♭の名前で呼ぶ）
 export const semiName = (semi: number, key: number): string => {
-  const w = WHITE_SEMI.indexOf(semi);
-  if (w >= 0) return shortName(w);
-  const b = BLACK_KEYS.find((k) => k.semi === semi);
-  if (!b) return '';
-  return (key < 0 ? b.flat : b.sharp).join('');
+  const whiteIndex = WHITE_SEMI.indexOf(semi);
+  if (whiteIndex >= 0) return shortName(whiteIndex);
+  const blackKeyDef = BLACK_KEYS.find((blackKey) => blackKey.semi === semi);
+  if (!blackKeyDef) return '';
+  return (key < 0 ? blackKeyDef.flat : blackKeyDef.sharp).join('');
 };
 
-export const fmtSec = (ms: number): string => {
-  return (ms / 1000).toFixed(1) + '秒';
+export const fmtSec = (milliseconds: number): string => {
+  return (milliseconds / 1000).toFixed(1) + '秒';
 };

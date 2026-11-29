@@ -11,12 +11,12 @@ const STAFF_LAYOUT: StaffLayout = {
 
 const LABEL_OFFSET = 24;
 
-const getElement = <T extends Element>(id: string): T => {
+const getElement = <TElement extends Element>(id: string): TElement => {
   const element = document.getElementById(id);
   if (!element) {
     throw new Error(`要素が見つかりません: #${id}`);
   }
-  return element as unknown as T;
+  return element as unknown as TElement;
 };
 
 const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
