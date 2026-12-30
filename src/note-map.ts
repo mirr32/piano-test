@@ -1,13 +1,13 @@
-import { createSVGElement } from './lib/svg.js';
-import { renderStaffLines, stepToY, renderClef, STAFF_INK, type StaffLayout } from './lib/staff.js';
-import { staffData, type StaffDataEntry, type StaffNote } from './lib/notes.js';
-import { getElement } from './lib/dom.js';
+import { createSVGElement } from "./lib/svg.js";
+import { renderStaffLines, stepToY, renderClef, STAFF_INK, type StaffLayout } from "./lib/staff.js";
+import { staffData, type StaffDataEntry, type StaffNote } from "./lib/notes.js";
+import { getElement } from "./lib/dom.js";
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 18,
   staffTop: 40,
   staffLeft: 40,
-  staffWidth: 200
+  staffWidth: 200,
 };
 
 const LABEL_OFFSET = 24;
@@ -19,23 +19,23 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
 
   config.notes.forEach((note) => {
     const y = stepToY(note.step, STAFF_LAYOUT);
-    const head = createSVGElement('ellipse', {
+    const head = createSVGElement("ellipse", {
       cx: noteX,
       cy: y,
       rx: 9,
       ry: 6.5,
-      fill: STAFF_INK
+      fill: STAFF_INK,
     });
     svg.appendChild(head);
 
     const isLineNote = note.step % 2 === 0;
     const labelX = isLineNote ? labelXLeft : labelXRight;
-    const label = createSVGElement('text', {
+    const label = createSVGElement("text", {
       x: labelX,
       y: y + 4,
-      'font-size': '12',
-      fill: '#1f2937',
-      'text-anchor': isLineNote ? 'end' : 'start'
+      "font-size": "12",
+      fill: "#1f2937",
+      "text-anchor": isLineNote ? "end" : "start",
     });
     label.textContent = `${note.name} / ${note.label}`;
     svg.appendChild(label);
@@ -43,10 +43,10 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
 };
 
 const renderList = (listElement: HTMLElement, notes: readonly StaffNote[]): void => {
-  listElement.innerHTML = '';
+  listElement.innerHTML = "";
   notes.forEach((note) => {
-    const row = document.createElement('div');
-    row.className = 'note-item';
+    const row = document.createElement("div");
+    row.className = "note-item";
     row.innerHTML = `<span>${note.name}</span><span>${note.label}</span>`;
     listElement.appendChild(row);
   });
@@ -59,7 +59,7 @@ staffData.forEach((config) => {
   renderClef(svg, {
     symbol: config.clefSymbol,
     x: 8,
-    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3
+    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3,
   });
   renderNotes(svg, config);
   renderList(list, config.notes);

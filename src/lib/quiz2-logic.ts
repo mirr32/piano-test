@@ -1,13 +1,13 @@
-import { ROUND } from './staff2.js';
-import { MAX_KEY, accidentalOf } from './notes.js';
-import { rand, pick, shuffle, type Rng } from './random.js';
-import type { Question } from './staff2.js';
-import type { Mode } from './notes.js';
+import { ROUND } from "./staff2.js";
+import { MAX_KEY, accidentalOf } from "./notes.js";
+import { rand, pick, shuffle, type Rng } from "./random.js";
+import type { Question } from "./staff2.js";
+import type { Mode } from "./notes.js";
 
-export const halfAndHalf = (rng: Rng = Math.random): readonly ('treble' | 'bass')[] => {
+export const halfAndHalf = (rng: Rng = Math.random): readonly ("treble" | "bass")[] => {
   return shuffle(
-    Array.from({ length: ROUND }, (_, i) => (i < ROUND / 2 ? 'treble' : 'bass')),
-    rng
+    Array.from({ length: ROUND }, (_, i) => (i < ROUND / 2 ? "treble" : "bass")),
+    rng,
   );
 };
 
@@ -23,11 +23,13 @@ export interface AccOptions {
 // ---------- 出題 ----------
 // 調号ありの1問：オンになっている♯・♭から1つ選び（両方オンならどちらか）、数は1〜4個。
 // 6割は調号がつく音、4割はつかない音を出す（「この音にはつかない」も見分ける練習）
-export const accQuestion = (clef: 'treble' | 'bass', options: AccOptions, rng: Rng = Math.random): Question => {
+export const accQuestion = (clef: "treble" | "bass", options: AccOptions, rng: Rng = Math.random): Question => {
   const signs = [options.sharpOn && 1, options.flatOn && -1].filter(Boolean) as number[];
   const key = (1 + rand(MAX_KEY, rng)) * pick(signs, rng);
   // 高いド♯は鍵盤の外になるので出さない
-  const candidates = [0, 1, 2, 3, 4, 5, 6, 7].filter((noteIndex) => !(noteIndex === 7 && accidentalOf(key, noteIndex) > 0));
+  const candidates = [0, 1, 2, 3, 4, 5, 6, 7].filter(
+    (noteIndex) => !(noteIndex === 7 && accidentalOf(key, noteIndex) > 0),
+  );
   const marked = candidates.filter((noteIndex) => accidentalOf(key, noteIndex) !== 0);
   const plain = candidates.filter((noteIndex) => accidentalOf(key, noteIndex) === 0);
   const noteIndex = pick(rng() < 0.6 && marked.length ? marked : plain, rng);
@@ -38,18 +40,14 @@ export const accQuestion = (clef: 'treble' | 'bass', options: AccOptions, rng: R
 // 調号なし：ト音・ヘ音は8音を必ず1回ずつ＋ランダム2問、まぜるは音をランダム
 // 調号あり：音と調号は上の accQuestion
 // どれも、まったく同じ問題が続かないように並べる
-export const makeQueue = (
-  mode: Mode,
-  options: AccOptions,
-  rng: Rng = Math.random
-): readonly Question[] => {
+export const makeQueue = (mode: Mode, options: AccOptions, rng: Rng = Math.random): readonly Question[] => {
   const accOn = options.sharpOn || options.flatOn;
   let items: readonly Question[] = [];
   for (let tries = 0; tries < 200; tries++) {
     if (accOn) {
-      const clefs = mode === 'mix' ? halfAndHalf(rng) : Array<('treble' | 'bass')>(ROUND).fill(mode);
+      const clefs = mode === "mix" ? halfAndHalf(rng) : Array<"treble" | "bass">(ROUND).fill(mode);
       items = clefs.map((clef) => accQuestion(clef, options, rng));
-    } else if (mode === 'mix') {
+    } else if (mode === "mix") {
       items = halfAndHalf(rng).map((clef) => ({ clef, noteIndex: rand(8, rng), key: 0, accidental: 0 }));
     } else {
       const noteBag = [0, 1, 2, 3, 4, 5, 6, 7];
