@@ -33,7 +33,6 @@ pnpm build      # dist/ に配布用ファイルを生成
 pnpm preview    # ビルド結果をローカルで確認
 pnpm test       # Vitest でテスト実行
 pnpm typecheck  # TypeScript の型チェック
-pnpm check:dup  # 重複コード（同じ行の並び）の機械チェック
 ```
 
 `vite.config.ts` で `base: './'` を指定しているため、生成された `dist/` は静的サーバーでそのまま配信できます。
@@ -46,7 +45,6 @@ src/
   *.ts        画面処理（quiz.ts / note-map.ts / piano-test.ts）
   styles/     ページごとの CSS（common / quiz / note-map / piano-test）
 tests/        Vitest によるロジックのテスト
-scripts/      重複コードチェック（check:dup）
 ```
 
 3 つの HTML は先頭を `<!-- inject:common-head -->` にしており、
