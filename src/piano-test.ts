@@ -20,6 +20,7 @@ import { pointsFor } from './lib/scoring.js';
 import { BOTTOM, ROUND, NOTE_X, STAFF_W, posOf, yOf, type Question } from './lib/staff2.js';
 import { drawStaff, type SigItem } from './lib/staff-view.js';
 import { targetSemi, freqOf, fullName, qName, qLabel, semiName, fmtSec } from './lib/pitch.js';
+import { feedbackFor } from './lib/feedback.js';
 import { makeQueue } from './lib/quiz2-logic.js';
 
 // ---------- DOM ----------
@@ -318,15 +319,7 @@ const answer = (semi: number): void => {
   });
   tone(freqOf(question.clef, target), 0.45);
 
-  const base = WHITE_SEMI[question.noteIndex];
-  let lead = '正しくは';
-  let extra = '';
-  if (question.accidental) extra = `調号の${symbolOf(question.accidental)}がつく音`;
-  if (question.accidental && semi === base) lead = 'おしい。正しくは';
-  else if (!question.accidental && question.key && Math.abs(semi - base) === 1) {
-    lead = 'おしい。正しくは';
-    extra = '調号はつかない音';
-  } else if ((semi === 0 && target === 12) || (semi === 12 && target === 0)) lead = 'おしい。正しくは';
+  const { lead, extra } = feedbackFor(question, semi);
   setMsg(lead, qName(question), extra);
   advanceId = setTimeout(next, question.key ? 2300 : 1900);
 };
