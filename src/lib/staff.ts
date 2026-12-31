@@ -25,7 +25,7 @@ export interface ClefOptions {
 export const renderStaffLines = (
   parent: SVGSVGElement | SVGGElement,
   layout: StaffLayout,
-  style: StaffLineStyle = {}
+  style: StaffLineStyle = {},
 ): void => {
   const { lineSpacing, staffTop, staffLeft, staffWidth } = layout;
   const { stroke = STAFF_INK, strokeWidth = 2 } = style;
@@ -37,23 +37,17 @@ export const renderStaffLines = (
       y1: y,
       y2: y,
       stroke,
-      'stroke-width': strokeWidth
+      'stroke-width': strokeWidth,
     });
     parent.appendChild(line);
   }
 };
 
-export const positionToY = (
-  position: number,
-  layout: Pick<StaffLayout, 'lineSpacing' | 'staffTop'>
-): number => {
+export const positionToY = (position: number, layout: Pick<StaffLayout, 'lineSpacing' | 'staffTop'>): number => {
   return layout.staffTop + (4 - position / 2) * layout.lineSpacing;
 };
 
-export const stepToY = (
-  step: number,
-  layout: Pick<StaffLayout, 'lineSpacing' | 'staffTop'>
-): number => {
+export const stepToY = (step: number, layout: Pick<StaffLayout, 'lineSpacing' | 'staffTop'>): number => {
   return layout.staffTop + step * (layout.lineSpacing / 2);
 };
 
@@ -63,7 +57,7 @@ export const renderClef = (svg: SVGSVGElement, options: ClefOptions): void => {
     x,
     y,
     'font-size': String(fontSize),
-    fill: STAFF_INK
+    fill: STAFF_INK,
   });
   clef.textContent = symbol;
   svg.appendChild(clef);

@@ -19,11 +19,15 @@ export const shortName = (index: number): string => {
 
 // 問題の音の名前（♯・♭がつくときは「ファ♯」のように）
 export const qName = (question: Question): string => {
-  return question.accidental ? NOTES[question.noteIndex].name + symbolOf(question.accidental) : fullName(question.noteIndex);
+  return question.accidental
+    ? NOTES[question.noteIndex].name + symbolOf(question.accidental)
+    : fullName(question.noteIndex);
 };
 
 export const qLabel = (question: Question): string => {
-  return question.accidental ? NOTES[question.noteIndex].name + symbolOf(question.accidental) : shortName(question.noteIndex);
+  return question.accidental
+    ? NOTES[question.noteIndex].name + symbolOf(question.accidental)
+    : shortName(question.noteIndex);
 };
 
 // 押した鍵盤の名前（黒鍵は、調号が♭なら♭の名前で呼ぶ）

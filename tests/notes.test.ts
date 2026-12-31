@@ -1,9 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { NOTE_POOL, STAFF_CONFIG, staffData, NOTES, staffPosition } from '../src/lib/notes.js';
 
-const LETTER_NAMES: Record<string, string> = Object.fromEntries(
-  NOTES.map((note) => [note.letter, note.name])
-);
+const LETTER_NAMES: Record<string, string> = Object.fromEntries(NOTES.map((note) => [note.letter, note.name]));
 
 describe('NOTE_POOL と STAFF_CONFIG の整合性', () => {
   it('NOTE_POOL の全 spelled が treble の positionMap に存在する', () => {
@@ -46,7 +44,7 @@ describe('positionMap の値', () => {
       'G♭': 2,
       'G♮': 2,
       'A♭': 3,
-      'B♭': 4
+      'B♭': 4,
     });
   });
 
@@ -60,7 +58,7 @@ describe('positionMap の値', () => {
       'G♭': 7,
       'G♮': 7,
       'A♭': 8,
-      'B♭': 9
+      'B♭': 9,
     });
   });
 });
@@ -97,7 +95,7 @@ describe('positionMap と staffData・NOTES の整合性', () => {
       ['G', 2],
       ['A', 3],
       ['B', 4],
-      ['C', 5]
+      ['C', 5],
     ]);
   });
 });
@@ -126,7 +124,7 @@ describe('staffData の整合性', () => {
       [5, 'ラ', 'A4'],
       [6, 'ソ', 'G4'],
       [7, 'ファ', 'F4'],
-      [8, 'ミ', 'E4']
+      [8, 'ミ', 'E4'],
     ]);
   });
 
@@ -140,7 +138,7 @@ describe('staffData の整合性', () => {
       [5, 'ド', 'C3'],
       [6, 'シ', 'B2'],
       [7, 'ラ', 'A2'],
-      [8, 'ソ', 'G2']
+      [8, 'ソ', 'G2'],
     ]);
   });
 

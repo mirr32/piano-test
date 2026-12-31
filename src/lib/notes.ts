@@ -65,7 +65,7 @@ export const diatonicStep = (letter: string, octave: number): number => octave *
 // 五線の1番下の線：ト音記号は E4、ヘ音記号は G2
 const BOTTOM_LINE: Record<Clef, number> = {
   treble: diatonicStep('E', 4),
-  bass: diatonicStep('G', 2)
+  bass: diatonicStep('G', 2),
 };
 
 export const staffPosition = (clef: Clef, letter: string, octave: number): number =>
@@ -84,7 +84,7 @@ export const NOTE_POOL: readonly NotePoolEntry[] = [
   { spelled: 'G♭', label: 'ソ♭ / G♭', accidental: '♭' },
   { spelled: 'G♮', label: 'ソ♮ / G♮', accidental: '♮' },
   { spelled: 'A♭', label: 'ラ♭ / A♭', accidental: '♭' },
-  { spelled: 'B♭', label: 'シ♭ / B♭', accidental: '♭' }
+  { spelled: 'B♭', label: 'シ♭ / B♭', accidental: '♭' },
 ];
 
 // shift: 音符の位置のずれ / octave: 鳴らす音の高さ / sigX: 調号の書き始め / sigShift: 調号の位置のずれ
@@ -97,7 +97,7 @@ export const CLEFS: Record<Clef, ClefDef> = {
 // クイズで答える音のオクターブ：ト音は譜の上の音域、ヘ音は1オクターブ下で出す
 const POOL_OCTAVE: Record<Clef, Record<string, number>> = {
   treble: { C: 5, D: 5, E: 5, F: 4, G: 4, A: 4, B: 4 },
-  bass: { C: 3, D: 3, E: 3, F: 3, G: 3, A: 3, B: 3 }
+  bass: { C: 3, D: 3, E: 3, F: 3, G: 3, A: 3, B: 3 },
 };
 
 const positionMapFor = (clef: Clef): Record<string, number> =>
@@ -105,20 +105,20 @@ const positionMapFor = (clef: Clef): Record<string, number> =>
     NOTE_POOL.map((note) => {
       const letter = note.spelled.charAt(0);
       return [note.spelled, staffPosition(clef, letter, POOL_OCTAVE[clef][letter])];
-    })
+    }),
   );
 
 export const STAFF_CONFIG: Record<Clef, StaffConfigEntry> = {
   treble: {
     name: CLEFS.treble.name,
     clef: '𝄞',
-    positionMap: positionMapFor('treble')
+    positionMap: positionMapFor('treble'),
   },
   bass: {
     name: CLEFS.bass.name,
     clef: '𝄢',
-    positionMap: positionMapFor('bass')
-  }
+    positionMap: positionMapFor('bass'),
+  },
 };
 
 // 音の位置一覧：譜の上から下へ並べる音符。step は上から 0、label は「音名＋オクターブ」
@@ -132,7 +132,7 @@ const STAFF_NOTES: Record<Clef, readonly { letter: string; octave: number }[]> =
     { letter: 'A', octave: 4 },
     { letter: 'G', octave: 4 },
     { letter: 'F', octave: 4 },
-    { letter: 'E', octave: 4 }
+    { letter: 'E', octave: 4 },
   ],
   bass: [
     { letter: 'A', octave: 3 },
@@ -143,8 +143,8 @@ const STAFF_NOTES: Record<Clef, readonly { letter: string; octave: number }[]> =
     { letter: 'C', octave: 3 },
     { letter: 'B', octave: 2 },
     { letter: 'A', octave: 2 },
-    { letter: 'G', octave: 2 }
-  ]
+    { letter: 'G', octave: 2 },
+  ],
 };
 
 const staffDataFor = (clef: Clef, id: string, listId: string): StaffDataEntry => ({
@@ -155,13 +155,13 @@ const staffDataFor = (clef: Clef, id: string, listId: string): StaffDataEntry =>
   notes: STAFF_NOTES[clef].map((note, index) => ({
     step: index,
     name: LETTER_NAMES[note.letter],
-    label: `${note.letter}${note.octave}`
-  }))
+    label: `${note.letter}${note.octave}`,
+  })),
 });
 
 export const staffData: readonly StaffDataEntry[] = [
   staffDataFor('treble', 'treble-staff', 'treble-list'),
-  staffDataFor('bass', 'bass-staff', 'bass-list')
+  staffDataFor('bass', 'bass-staff', 'bass-list'),
 ];
 
 // ---------- 音符よみ練習（piano-test）側の定義 ----------
@@ -169,18 +169,16 @@ export const staffData: readonly StaffDataEntry[] = [
 export const MODES: readonly Mode[] = ['treble', 'bass', 'mix'];
 
 // step: 第1線を0として、線と間を1つずつ数えた位置（ト音記号のとき）
-export const NOTES: readonly NoteDef[] = (
-  [
-    { name: 'ド', short: '低いド', long: '低いほうのド', letter: 'C', octave: 4 },
-    { name: 'レ', letter: 'D', octave: 4 },
-    { name: 'ミ', letter: 'E', octave: 4 },
-    { name: 'ファ', letter: 'F', octave: 4 },
-    { name: 'ソ', letter: 'G', octave: 4 },
-    { name: 'ラ', letter: 'A', octave: 4 },
-    { name: 'シ', letter: 'B', octave: 4 },
-    { name: 'ド', short: '高いド', long: '高いほうのド', letter: 'C', octave: 5 }
-  ]
-).map((note) => ({ ...note, step: staffPosition('treble', note.letter, note.octave) }));
+export const NOTES: readonly NoteDef[] = [
+  { name: 'ド', short: '低いド', long: '低いほうのド', letter: 'C', octave: 4 },
+  { name: 'レ', letter: 'D', octave: 4 },
+  { name: 'ミ', letter: 'E', octave: 4 },
+  { name: 'ファ', letter: 'F', octave: 4 },
+  { name: 'ソ', letter: 'G', octave: 4 },
+  { name: 'ラ', letter: 'A', octave: 4 },
+  { name: 'シ', letter: 'B', octave: 4 },
+  { name: 'ド', short: '高いド', long: '高いほうのド', letter: 'C', octave: 5 },
+].map((note) => Object.assign({}, note, { step: staffPosition('treble', note.letter, note.octave) }));
 
 // 白鍵：低いドからの半音の数
 export const WHITE_SEMI: readonly number[] = [0, 2, 4, 5, 7, 9, 11, 12];
@@ -195,16 +193,28 @@ export const BLACK_KEYS: readonly BlackKeyDef[] = [
 ];
 
 // 調号：♯は ファ→ド→ソ→レ…、♭は シ→ミ→ラ→レ… の順につく
-export const MAX_KEY = 4;                            // ♯・♭は4つまで
+export const MAX_KEY = 4; // ♯・♭は4つまで
 export const SHARP_ORDER: readonly string[] = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
 export const FLAT_ORDER: readonly string[] = ['B', 'E', 'A', 'D', 'G', 'C', 'F'];
 export const SHARP_POS: readonly number[] = [8, 5, 9, 6, 3, 7, 4];
 export const FLAT_POS: readonly number[] = [4, 7, 3, 6, 2, 5, 1];
 export const SHARP_STEP = 19;
-export const FLAT_STEP = 17;        // 並べる間隔(px)
+export const FLAT_STEP = 17; // 並べる間隔(px)
 
 export const KEY_SEMI: Record<string, number> = {
-  a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12,
+  a: 0,
+  w: 1,
+  s: 2,
+  e: 3,
+  d: 4,
+  f: 5,
+  t: 6,
+  g: 7,
+  y: 8,
+  h: 9,
+  u: 10,
+  j: 11,
+  k: 12,
 };
 
 // ---------- 調号の判定 ----------
