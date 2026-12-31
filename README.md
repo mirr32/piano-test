@@ -28,14 +28,20 @@ pnpm install
 ## 開発・ビルド・テスト
 
 ```bash
-pnpm dev        # 開発サーバーを起動
-pnpm build      # dist/ に配布用ファイルを生成
-pnpm preview    # ビルド結果をローカルで確認
-pnpm test       # Vitest でテスト実行
-pnpm typecheck  # TypeScript の型チェック
+pnpm dev           # 開発サーバーを起動
+pnpm build         # dist/ に配布用ファイルを生成
+pnpm preview       # ビルド結果をローカルで確認
+pnpm test          # Vitest でテスト実行
+pnpm typecheck     # TypeScript の型チェック
+pnpm lint          # oxlint で静的チェック
+pnpm lint:fix      # 自動修正できる lint の指摘を直す
+pnpm format        # oxfmt でコードを整形
+pnpm format:check  # 整形済みかどうかだけを確認
 ```
 
 `vite.config.ts` で `base: './'` を指定しているため、生成された `dist/` は静的サーバーでそのまま配信できます。
+
+lint と整形のルールは `oxlint.config.ts` と `oxfmt.config.ts` で設定しています。
 
 ## ディレクトリ構成
 
