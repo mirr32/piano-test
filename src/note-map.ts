@@ -1,7 +1,7 @@
-import { createSVGElement } from "./lib/svg.js";
-import { renderStaffLines, stepToY, renderClef, STAFF_INK, type StaffLayout } from "./lib/staff.js";
-import { staffData, type StaffDataEntry, type StaffNote } from "./lib/notes.js";
-import { getElement } from "./lib/dom.js";
+import { createSVGElement } from './lib/svg.js';
+import { renderStaffLines, stepToY, renderClef, STAFF_INK, type StaffLayout } from './lib/staff.js';
+import { staffData, type StaffDataEntry, type StaffNote } from './lib/notes.js';
+import { getElement } from './lib/dom.js';
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 18,
@@ -19,7 +19,7 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
 
   config.notes.forEach((note) => {
     const y = stepToY(note.step, STAFF_LAYOUT);
-    const head = createSVGElement("ellipse", {
+    const head = createSVGElement('ellipse', {
       cx: noteX,
       cy: y,
       rx: 9,
@@ -30,12 +30,12 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
 
     const isLineNote = note.step % 2 === 0;
     const labelX = isLineNote ? labelXLeft : labelXRight;
-    const label = createSVGElement("text", {
+    const label = createSVGElement('text', {
       x: labelX,
       y: y + 4,
-      "font-size": "12",
-      fill: "#1f2937",
-      "text-anchor": isLineNote ? "end" : "start",
+      'font-size': '12',
+      fill: '#1f2937',
+      'text-anchor': isLineNote ? 'end' : 'start',
     });
     label.textContent = `${note.name} / ${note.label}`;
     svg.appendChild(label);
@@ -43,10 +43,10 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
 };
 
 const renderList = (listElement: HTMLElement, notes: readonly StaffNote[]): void => {
-  listElement.innerHTML = "";
+  listElement.innerHTML = '';
   notes.forEach((note) => {
-    const row = document.createElement("div");
-    row.className = "note-item";
+    const row = document.createElement('div');
+    row.className = 'note-item';
     row.innerHTML = `<span>${note.name}</span><span>${note.label}</span>`;
     listElement.appendChild(row);
   });

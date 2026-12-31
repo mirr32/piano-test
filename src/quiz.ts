@@ -1,8 +1,8 @@
-import { createSVGElement } from "./lib/svg.js";
-import { renderStaffLines, positionToY, renderClef, STAFF_INK, type StaffLayout } from "./lib/staff.js";
-import { NOTE_POOL, STAFF_CONFIG } from "./lib/notes.js";
-import { pickRandomNote, checkAnswer, type QuizNote } from "./lib/quiz-logic.js";
-import { getElement } from "./lib/dom.js";
+import { createSVGElement } from './lib/svg.js';
+import { renderStaffLines, positionToY, renderClef, STAFF_INK, type StaffLayout } from './lib/staff.js';
+import { NOTE_POOL, STAFF_CONFIG } from './lib/notes.js';
+import { pickRandomNote, checkAnswer, type QuizNote } from './lib/quiz-logic.js';
+import { getElement } from './lib/dom.js';
 
 interface QuizState {
   currentNote: QuizNote | null;
@@ -14,12 +14,12 @@ const state: QuizState = {
   questionCount: 0,
 };
 
-const staffElement = getElement<SVGSVGElement>("#staff");
-const questionIndex = getElement<HTMLDivElement>("#question-index");
-const clefLabel = getElement<HTMLDivElement>("#clef-label");
-const status = getElement<HTMLDivElement>("#status");
-const answerButtons = getElement<HTMLElement>("#answer-buttons");
-const nextButton = getElement<HTMLButtonElement>("#next-button");
+const staffElement = getElement<SVGSVGElement>('#staff');
+const questionIndex = getElement<HTMLDivElement>('#question-index');
+const clefLabel = getElement<HTMLDivElement>('#clef-label');
+const status = getElement<HTMLDivElement>('#status');
+const answerButtons = getElement<HTMLElement>('#answer-buttons');
+const nextButton = getElement<HTMLButtonElement>('#next-button');
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 16,
@@ -29,7 +29,7 @@ const STAFF_LAYOUT: StaffLayout = {
 };
 
 const renderNote = (note: QuizNote): void => {
-  staffElement.innerHTML = "";
+  staffElement.innerHTML = '';
   renderStaffLines(staffElement, STAFF_LAYOUT);
 
   const config = STAFF_CONFIG[note.clef];
@@ -42,7 +42,7 @@ const renderNote = (note: QuizNote): void => {
     y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3,
   });
 
-  const noteHead = createSVGElement("ellipse", {
+  const noteHead = createSVGElement('ellipse', {
     cx: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2,
     cy: y,
     rx: 10,
@@ -52,21 +52,21 @@ const renderNote = (note: QuizNote): void => {
   staffElement.appendChild(noteHead);
 
   const stemDirection = notePosition >= 4 ? -1 : 1;
-  const stem = createSVGElement("line", {
+  const stem = createSVGElement('line', {
     x1: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 + 9,
     x2: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 + 9,
     y1: y,
     y2: y + stemDirection * 36,
     stroke: STAFF_INK,
-    "stroke-width": "2",
+    'stroke-width': '2',
   });
   staffElement.appendChild(stem);
 
   if (note.accidental) {
-    const accidental = createSVGElement("text", {
+    const accidental = createSVGElement('text', {
       x: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 - 30,
       y: y + 5,
-      "font-size": "24",
+      'font-size': '24',
       fill: STAFF_INK,
     });
     accidental.textContent = note.accidental;
@@ -75,28 +75,28 @@ const renderNote = (note: QuizNote): void => {
 };
 
 const createButtons = (): void => {
-  answerButtons.innerHTML = "";
+  answerButtons.innerHTML = '';
   NOTE_POOL.forEach((note) => {
-    const button = document.createElement("button");
-    button.type = "button";
+    const button = document.createElement('button');
+    button.type = 'button';
     button.textContent = note.label;
     button.dataset.spelled = note.spelled;
-    button.addEventListener("click", () => handleAnswer(note.spelled));
+    button.addEventListener('click', () => handleAnswer(note.spelled));
     answerButtons.appendChild(button);
   });
 };
 
 const setButtonsDisabled = (disabled: boolean): void => {
-  answerButtons.querySelectorAll("button").forEach((button) => {
+  answerButtons.querySelectorAll('button').forEach((button) => {
     button.disabled = disabled;
   });
 };
 
-type StatusType = "correct" | "incorrect";
+type StatusType = 'correct' | 'incorrect';
 
 const updateStatus = (message: string, type: StatusType | null): void => {
   status.textContent = message;
-  status.className = "status";
+  status.className = 'status';
   if (type) {
     status.classList.add(type);
   }
@@ -109,8 +109,8 @@ const handleAnswer = (spelled: string): void => {
   setButtonsDisabled(true);
   const isCorrect = checkAnswer(spelled, state.currentNote);
   updateStatus(
-    isCorrect ? "正解！" : `不正解です。正しい答えは「${state.currentNote.spelled}」です。`,
-    isCorrect ? "correct" : "incorrect",
+    isCorrect ? '正解！' : `不正解です。正しい答えは「${state.currentNote.spelled}」です。`,
+    isCorrect ? 'correct' : 'incorrect',
   );
 };
 
@@ -118,12 +118,12 @@ const nextQuestion = (): void => {
   state.questionCount += 1;
   state.currentNote = pickRandomNote();
   questionIndex.textContent = `第${state.questionCount}問`;
-  clefLabel.textContent = `${STAFF_CONFIG[state.currentNote.clef].name}（${state.currentNote.clef === "treble" ? "右手" : "左手"}）`;
-  updateStatus("", null);
+  clefLabel.textContent = `${STAFF_CONFIG[state.currentNote.clef].name}（${state.currentNote.clef === 'treble' ? '右手' : '左手'}）`;
+  updateStatus('', null);
   setButtonsDisabled(false);
   renderNote(state.currentNote);
 };
 
 createButtons();
-nextButton.addEventListener("click", nextQuestion);
+nextButton.addEventListener('click', nextQuestion);
 nextQuestion();

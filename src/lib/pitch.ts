@@ -1,5 +1,5 @@
-import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, symbolOf, type Clef } from "./notes.js";
-import type { Question } from "./staff2.js";
+import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, symbolOf, type Clef } from './notes.js';
+import type { Question } from './staff2.js';
 
 export const targetSemi = (question: Question): number => {
   return WHITE_SEMI[question.noteIndex] + question.accidental;
@@ -35,10 +35,10 @@ export const semiName = (semi: number, key: number): string => {
   const whiteIndex = WHITE_SEMI.indexOf(semi);
   if (whiteIndex >= 0) return shortName(whiteIndex);
   const blackKeyDef = BLACK_KEYS.find((blackKey) => blackKey.semi === semi);
-  if (!blackKeyDef) return "";
-  return (key < 0 ? blackKeyDef.flat : blackKeyDef.sharp).join("");
+  if (!blackKeyDef) return '';
+  return (key < 0 ? blackKeyDef.flat : blackKeyDef.sharp).join('');
 };
 
 export const fmtSec = (milliseconds: number): string => {
-  return (milliseconds / 1000).toFixed(1) + "秒";
+  return (milliseconds / 1000).toFixed(1) + '秒';
 };

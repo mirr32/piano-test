@@ -1,4 +1,4 @@
-import { NOTES, CLEFS, type Clef } from "./notes.js";
+import { NOTES, CLEFS, type Clef } from './notes.js';
 
 export const STAFF_SPACING = 20; // 五線の間隔(px)
 export const BOTTOM = 160; // 第1線のy
@@ -15,7 +15,7 @@ export interface Question {
   accidental: number;
 }
 
-export const posOf = (question: Pick<Question, "clef" | "noteIndex">): number => {
+export const posOf = (question: Pick<Question, 'clef' | 'noteIndex'>): number => {
   return NOTES[question.noteIndex].step + CLEFS[question.clef].shift;
 };
 
