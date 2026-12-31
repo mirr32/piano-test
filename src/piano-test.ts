@@ -1,6 +1,7 @@
 import { createSvg } from './lib/svg.js';
 import { getElement } from './lib/dom.js';
 import { store, bestScoreKey, parseBestScore } from './lib/storage.js';
+import { tone, setSoundEnabled, isSoundEnabled } from './lib/audio.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
   CLEFS,
@@ -221,56 +222,16 @@ const checkMark = (centerX: number, centerY: number, scale = 1): string => {
   );
 };
 
-// ---------- 音 ----------
-let soundOn = store.get('onpu-sound') !== 'off';
-let actx: AudioContext | null = null;
-
-const tone = (frequency: number, delay = 0): void => {
-  if (!soundOn) return;
-  try {
-    actx =
-      actx ||
-      new (
-        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-      )();
-    if (actx.state === 'suspended') actx.resume();
-    const startTime = actx.currentTime + delay + 0.01;
-    const outputGain = actx.createGain();
-    outputGain.gain.setValueAtTime(0.0001, startTime);
-    outputGain.gain.exponentialRampToValueAtTime(0.3, startTime + 0.008);
-    outputGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.5);
-    const lowpassFilter = actx.createBiquadFilter();
-    lowpassFilter.type = 'lowpass';
-    lowpassFilter.frequency.setValueAtTime(Math.max(frequency * 7, 1200), startTime);
-    lowpassFilter.frequency.exponentialRampToValueAtTime(Math.max(frequency * 1.6, 500), startTime + 0.9);
-    for (const [multiple, waveType, gainValue] of [
-      [1, 'triangle', 1],
-      [2, 'sine', 0.32],
-      [3, 'sine', 0.12],
-      [4, 'sine', 0.05],
-    ] as const) {
-      const oscillator = actx.createOscillator(),
-        gainNode = actx.createGain();
-      oscillator.type = waveType;
-      oscillator.frequency.value = frequency * multiple;
-      gainNode.gain.value = gainValue;
-      oscillator.connect(gainNode).connect(lowpassFilter);
-      oscillator.start(startTime);
-      oscillator.stop(startTime + 1.6);
-    }
-    lowpassFilter.connect(outputGain).connect(actx.destination);
-  } catch {
-    /* ignore */
-  }
-};
-
+// ---------- 音ボタン ----------
 const renderSound = (): void => {
+  const soundOn = isSoundEnabled();
   soundButton.setAttribute('aria-pressed', String(soundOn));
   soundButton.textContent = soundOn ? '音：オン' : '音：オフ';
 };
 soundButton.addEventListener('click', () => {
-  soundOn = !soundOn;
-  store.set('onpu-sound', soundOn ? 'on' : 'off');
+  const next = !isSoundEnabled();
+  setSoundEnabled(next);
+  store.set('onpu-sound', next ? 'on' : 'off');
   renderSound();
 });
 
@@ -712,6 +673,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+setSoundEnabled(store.get('onpu-sound') !== 'off');
 renderSound();
 renderModes();
 setBlackKeys(false, 0);
