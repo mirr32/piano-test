@@ -1,7 +1,8 @@
 import { createSVGElement } from './lib/svg.js';
-import { renderStaffLines, positionToY, renderClef, type StaffLayout } from './lib/staff.js';
+import { renderStaffLines, positionToY, renderClef, STAFF_INK, type StaffLayout } from './lib/staff.js';
 import { NOTE_POOL, STAFF_CONFIG } from './lib/notes.js';
 import { pickRandomNote, checkAnswer, type QuizNote } from './lib/quiz-logic.js';
+import { getElement } from './lib/dom.js';
 
 interface QuizState {
   currentNote: QuizNote | null;
@@ -13,20 +14,12 @@ const state: QuizState = {
   questionCount: 0
 };
 
-const getElement = <TElement extends Element>(id: string): TElement => {
-  const element = document.getElementById(id);
-  if (!element) {
-    throw new Error(`要素が見つかりません: #${id}`);
-  }
-  return element as unknown as TElement;
-};
-
-const staffElement = getElement<SVGSVGElement>('staff');
-const questionIndex = getElement<HTMLDivElement>('question-index');
-const clefLabel = getElement<HTMLDivElement>('clef-label');
-const status = getElement<HTMLDivElement>('status');
-const answerButtons = getElement<HTMLElement>('answer-buttons');
-const nextButton = getElement<HTMLButtonElement>('next-button');
+const staffElement = getElement<SVGSVGElement>('#staff');
+const questionIndex = getElement<HTMLDivElement>('#question-index');
+const clefLabel = getElement<HTMLDivElement>('#clef-label');
+const status = getElement<HTMLDivElement>('#status');
+const answerButtons = getElement<HTMLElement>('#answer-buttons');
+const nextButton = getElement<HTMLButtonElement>('#next-button');
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 16,
@@ -54,7 +47,7 @@ const renderNote = (note: QuizNote): void => {
     cy: y,
     rx: 10,
     ry: 7,
-    fill: '#111827'
+    fill: STAFF_INK
   });
   staffElement.appendChild(noteHead);
 
@@ -64,7 +57,7 @@ const renderNote = (note: QuizNote): void => {
     x2: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 + 9,
     y1: y,
     y2: y + stemDirection * 36,
-    stroke: '#111827',
+    stroke: STAFF_INK,
     'stroke-width': '2'
   });
   staffElement.appendChild(stem);
@@ -74,7 +67,7 @@ const renderNote = (note: QuizNote): void => {
       x: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 - 30,
       y: y + 5,
       'font-size': '24',
-      fill: '#111827'
+      fill: STAFF_INK
     });
     accidental.textContent = note.accidental;
     staffElement.appendChild(accidental);

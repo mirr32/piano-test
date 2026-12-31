@@ -1,28 +1,23 @@
 import { createSVGElement, type SVGAttributes } from './lib/svg.js';
+import { getElement } from './lib/dom.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
-  CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI,
+  CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI, symbolOf,
   SHARP_ORDER, FLAT_ORDER, SHARP_POS, FLAT_POS, SHARP_STEP, FLAT_STEP, MAX_KEY,
   type Clef, type Mode,
-} from './lib/notes2.js';
-import { symbolOf } from './lib/accidentals.js';
+} from './lib/notes.js';
 import { pointsFor } from './lib/scoring.js';
 import {
   STAFF_SPACING, BOTTOM, FONT_UNIT_PX, GLYPH_MID, ROUND, NOTE_X, STAFF_W,
   posOf, yOf, type Question,
 } from './lib/staff2.js';
+import { renderStaffLines } from './lib/staff.js';
 import {
   targetSemi, freqOf, fullName, qName, qLabel, semiName, fmtSec,
 } from './lib/pitch.js';
 import { makeQueue } from './lib/quiz2-logic.js';
 
-// ---------- DOM helpers ----------
-const queryElement = <TElement extends Element = HTMLElement>(sel: string): TElement => {
-  const element = document.querySelector<TElement>(sel);
-  if (!element) throw new Error(`要素が見つかりません: ${sel}`);
-  return element;
-}
-
+// ---------- DOM ----------
 const createSvg = <TTag extends keyof SVGElementTagNameMap>(
   tag: TTag,
   attrs: SVGAttributes = {},
@@ -33,15 +28,15 @@ const createSvg = <TTag extends keyof SVGElementTagNameMap>(
   return element;
 }
 
-const staffElement = queryElement<SVGSVGElement>('#staff');
-const msgElement = queryElement<HTMLElement>('#msg');
-const keysElement = queryElement<HTMLElement>('#keys');
-const answersElement = queryElement<HTMLOListElement>('#answers');
-const resultElement = queryElement<HTMLElement>('#result');
-const timerElement = queryElement<HTMLElement>('#timer');
-const actionButton = queryElement<HTMLButtonElement>('#action');
-const soundButton = queryElement<HTMLButtonElement>('#sound');
-const hintElement = queryElement<HTMLElement>('#hint');
+const staffElement = getElement<SVGSVGElement>('#staff');
+const msgElement = getElement<HTMLElement>('#msg');
+const keysElement = getElement<HTMLElement>('#keys');
+const answersElement = getElement<HTMLOListElement>('#answers');
+const resultElement = getElement<HTMLElement>('#result');
+const timerElement = getElement<HTMLElement>('#timer');
+const actionButton = getElement<HTMLButtonElement>('#action');
+const soundButton = getElement<HTMLButtonElement>('#sound');
+const hintElement = getElement<HTMLElement>('#hint');
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('.mode')];
 const accButtons = [...document.querySelectorAll<HTMLButtonElement>('.acc-toggle')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,10 +73,12 @@ const drawStaff = (
   svg.replaceChildren();
   svg.setAttribute('viewBox', `0 34 ${width} 176`);
   const group = createSvg('g', {}, svg);
-  for (let i = 0; i < 5; i++) {
-    const y = BOTTOM - i * STAFF_SPACING;
-    createSvg('line', { x1: 6, x2: width - 6, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.6 }, group);
-  }
+  // 五線（BOTTOM が1番下の線なので、上端はそこから4間上げた位置）
+  renderStaffLines(
+    group,
+    { lineSpacing: STAFF_SPACING, staffTop: BOTTOM - 4 * STAFF_SPACING, staffLeft: 6, staffWidth: width - 12 },
+    { stroke: 'var(--line)', strokeWidth: 1.6 }
+  );
   createSvg('path', { d: CLEFS[clef].glyphPath, fill: 'var(--ink)', transform: `translate(10 ${BOTTOM}) scale(${FONT_UNIT_PX} ${-FONT_UNIT_PX})` }, group);
   const keySig = drawKeySig(group, clef, key);
   for (const noteDef of notes) drawNote(group, posOf({ clef, noteIndex: noteDef.noteIndex }), noteDef.x);
@@ -302,7 +299,7 @@ const renderAnswers = (): void => {
   for (let i = 0; i < ROUND; i++) {
     const listItem = document.createElement('li');
     listItem.setAttribute('aria-label', `第${i + 1}問`);
-    createSvg('svg', { viewBox: '0 0 30 30', 'aria-hidden': 'true' }, listItem);
+    createSvg('svg', { class: 'staff-svg', viewBox: '0 0 30 30', 'aria-hidden': 'true' }, listItem);
     answersElement.appendChild(listItem);
   }
 }
@@ -413,7 +410,7 @@ const answer = (semi: number): void => {
   pen(group, checkMark(NOTE_X, y));
   const text = createSvg('text', {
     x: NOTE_X + 44, y: y + 9, fill: 'var(--red)',
-    'font-family': 'Klee One, Hiragino Maru Gothic ProN, sans-serif', 'font-weight': 600, 'font-size': 26,
+    class: 'hand-text', 'font-size': 26,
   }, group);
   text.textContent = qLabel(question);
   if (!reduceMotion.matches) text.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 200, fill: 'backwards' });
@@ -455,7 +452,7 @@ const next = (): void => {
 const drawReviewLabels = (group: SVGGElement, x: number, labelY: number, question: Question, chosen: number): void => {
   const correctText = createSvg('text', {
     x, y: labelY, 'text-anchor': 'middle', fill: 'var(--red)',
-    'font-family': 'Klee One, Hiragino Maru Gothic ProN, sans-serif', 'font-weight': 600, 'font-size': 20
+    class: 'hand-text', 'font-size': 20
   }, group);
   correctText.textContent = qLabel(question);
   const chosenText = createSvg('text', { x, y: labelY + 25, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 16 }, group);
@@ -515,7 +512,7 @@ const showResult = (): void => {
       const width = x + 44;
       const labelY = yOf(-2) + 42;
       for (const miss of misses) {
-        const svg = createSvg('svg', { role: 'img' }, grid);
+        const svg = createSvg('svg', { class: 'staff-svg', role: 'img' }, grid);
         svg.setAttribute('aria-label', `${CLEFS[miss.clef].name}、正しくは${qName(miss)}、答えは${semiName(miss.chosen, miss.key)}`);
         const { group } = drawStaff(svg, width, miss.clef, [{ noteIndex: miss.noteIndex, x }], miss.key);
         svg.setAttribute('viewBox', `0 34 ${width} ${labelY + 30 - 34}`);
@@ -527,7 +524,7 @@ const showResult = (): void => {
         if (!list.length) continue;
         const gap = 62, startX = 122;
         const width = Math.max(360, startX + 6 + list.length * gap);
-        const svg = createSvg('svg', { class: 'review', role: 'img' }, resultElement);
+        const svg = createSvg('svg', { class: 'review staff-svg', role: 'img' }, resultElement);
         svg.setAttribute('aria-label', `${CLEFS[clef].name}でまちがえた音：` + list.map(qName).join('、'));
         const { group } = drawStaff(svg, width, clef, list.map((miss, i) => ({ noteIndex: miss.noteIndex, x: startX + i * gap })));
         const labelY = Math.max(BOTTOM, ...list.map((miss) => yOf(posOf(miss)))) + 42;

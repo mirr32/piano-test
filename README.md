@@ -46,3 +46,8 @@ src/
   styles/     ページごとの CSS（common / quiz / note-map / piano-test）
 tests/        Vitest によるロジックのテスト
 ```
+
+3 つの HTML は先頭を `<!-- inject:common-head -->` にしており、
+doctype・`<html lang="ja">`・charset・common.css のリンクは `vite.config.ts` の
+共通 head プラグインが build/dev 時に展開します（各ページは title・viewport・
+ページ独自のスタイルだけを書けばよい）。
