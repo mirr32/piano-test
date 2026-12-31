@@ -7,7 +7,7 @@ const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 18,
   staffTop: 40,
   staffLeft: 40,
-  staffWidth: 200
+  staffWidth: 200,
 };
 
 const LABEL_OFFSET = 24;
@@ -24,7 +24,7 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
       cy: y,
       rx: 9,
       ry: 6.5,
-      fill: STAFF_INK
+      fill: STAFF_INK,
     });
     svg.appendChild(head);
 
@@ -35,7 +35,7 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
       y: y + 4,
       'font-size': '12',
       fill: '#1f2937',
-      'text-anchor': isLineNote ? 'end' : 'start'
+      'text-anchor': isLineNote ? 'end' : 'start',
     });
     label.textContent = `${note.name} / ${note.label}`;
     svg.appendChild(label);
@@ -59,7 +59,7 @@ staffData.forEach((config) => {
   renderClef(svg, {
     symbol: config.clefSymbol,
     x: 8,
-    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3
+    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3,
   });
   renderNotes(svg, config);
   renderList(list, config.notes);

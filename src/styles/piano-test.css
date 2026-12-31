@@ -1,19 +1,19 @@
 :root {
-  --paper: #F4F5F1;
+  --paper: #f4f5f1;
   /* 五線ノートの紙 */
-  --ink: #1F2329;
+  --ink: #1f2329;
   /* 譜面のインク */
-  --line: #3B4048;
+  --line: #3b4048;
   /* 五線 */
-  --muted: #6B7079;
-  --rule: #C3C7C0;
+  --muted: #6b7079;
+  --rule: #c3c7c0;
   /* 解答欄の罫 */
-  --red: #D7262F;
+  --red: #d7262f;
   /* 赤ペン */
-  --key: #FFFFFF;
-  --key-down: #E4E6E1;
-  --black-key: #24272C;
-  --hand: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --key: #ffffff;
+  --key-down: #e4e6e1;
+  --black-key: #24272c;
+  --hand: 'Klee One', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
 }
 
 * {
@@ -29,7 +29,7 @@ body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
   font-weight: 500;
   line-height: 1.6;
   -webkit-tap-highlight-color: transparent;
@@ -62,7 +62,7 @@ h1 {
   font-size: 1.125rem;
   font-weight: 700;
   margin: 0;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
 }
 
 .top-actions {
@@ -72,7 +72,7 @@ h1 {
 }
 
 .nav-link {
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
@@ -85,7 +85,7 @@ h1 {
 
 .toggle {
   font: inherit;
-  font-size: .875rem;
+  font-size: 0.875rem;
   color: var(--ink);
   background: transparent;
   border: 1px solid var(--rule);
@@ -94,7 +94,7 @@ h1 {
   cursor: pointer;
 }
 
-.toggle[aria-pressed="false"] {
+.toggle[aria-pressed='false'] {
   color: var(--muted);
 }
 
@@ -127,7 +127,7 @@ h1 {
 }
 
 .accs-label {
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin-right: 2px;
 }
@@ -146,7 +146,7 @@ h1 {
   cursor: pointer;
 }
 
-.acc-toggle[aria-pressed="true"] {
+.acc-toggle[aria-pressed='true'] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
@@ -165,13 +165,13 @@ h1 {
   border-bottom: 2px solid transparent;
   padding: 6px 0 7px;
   font: inherit;
-  font-size: .9375rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
 }
 
-.mode[aria-checked="true"] {
+.mode[aria-checked='true'] {
   color: var(--ink);
   font-weight: 700;
   border-bottom-color: var(--ink);
@@ -227,7 +227,7 @@ h1 {
   text-align: right;
   font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
 }
 
 .stage {
@@ -263,13 +263,13 @@ h1 {
   font-family: var(--hand);
   color: var(--red);
   font-size: 1.3rem;
-  margin: 0 .3em;
+  margin: 0 0.3em;
 }
 
 .msg .pts {
   color: var(--muted);
-  font-size: .9375rem;
-  margin-left: .5em;
+  font-size: 0.9375rem;
+  margin-left: 0.5em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -295,7 +295,7 @@ h1 {
   border-top: 0;
   border-left-width: 0;
   border-radius: 0 0 6px 6px;
-  box-shadow: inset 0 -6px 0 #E9EBE7;
+  box-shadow: inset 0 -6px 0 #e9ebe7;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -312,7 +312,7 @@ h1 {
 .key:active,
 .key.down {
   background: var(--key-down);
-  box-shadow: inset 0 -2px 0 #D9DCD6;
+  box-shadow: inset 0 -2px 0 #d9dcd6;
 }
 
 .key:focus-visible {
@@ -332,7 +332,7 @@ h1 {
   position: absolute;
   top: 0;
   z-index: 1;
-  width: calc(100% / 8 * .6);
+  width: calc(100% / 8 * 0.6);
   height: 57%;
   transform: translateX(-50%);
   appearance: none;
@@ -341,7 +341,7 @@ h1 {
   border: 0;
   background: var(--black-key);
   border-radius: 0 0 4px 4px;
-  box-shadow: inset 0 -5px 0 #3A3E45;
+  box-shadow: inset 0 -5px 0 #3a3e45;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -349,7 +349,7 @@ h1 {
   font-family: var(--hand);
   font-size: clamp(11px, 3.2vw, 14px);
   line-height: 1.2;
-  color: #E9EBE7;
+  color: #e9ebe7;
   cursor: pointer;
 }
 
@@ -360,8 +360,8 @@ h1 {
 
 .black:not(:disabled):active,
 .black.down {
-  background: #3A3E45;
-  box-shadow: inset 0 -2px 0 #4A4F57;
+  background: #3a3e45;
+  box-shadow: inset 0 -2px 0 #4a4f57;
 }
 
 .black:focus-visible {
@@ -370,11 +370,11 @@ h1 {
 }
 
 .black.picked-wrong {
-  color: #868B93;
+  color: #868b93;
 }
 
 .black.is-answer {
-  color: #FF9AA0;
+  color: #ff9aa0;
 }
 
 .black .sym {
@@ -405,7 +405,7 @@ h1 {
   display: none;
   margin: 14px 0 0;
   text-align: center;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -431,19 +431,19 @@ h1 {
 }
 
 .score small {
-  font-size: .42em;
-  margin-left: .08em;
+  font-size: 0.42em;
+  margin-left: 0.08em;
 }
 
 .sub {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: .9375rem;
+  font-size: 0.9375rem;
 }
 
 .best {
   margin: 2px 0 0;
-  font-size: .9375rem;
+  font-size: 0.9375rem;
 }
 
 .best.new {
@@ -452,7 +452,7 @@ h1 {
 
 .review-label {
   margin: 20px 0 0;
-  font-size: .9375rem;
+  font-size: 0.9375rem;
 }
 
 .review {

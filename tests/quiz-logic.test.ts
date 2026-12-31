@@ -23,9 +23,7 @@ describe('pickRandomNote', () => {
 
   it('返り値は NOTE_POOL の音を含み、元のオブジェクトを変更しない', () => {
     const note = pickRandomNote(() => 0.3);
-    expect(NOTE_POOL).toContainEqual(
-      expect.objectContaining({ spelled: note.spelled })
-    );
+    expect(NOTE_POOL).toContainEqual(expect.objectContaining({ spelled: note.spelled }));
     expect(note).not.toBe(NOTE_POOL[0]);
   });
 });

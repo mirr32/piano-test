@@ -4,7 +4,7 @@ import { WHITE_SEMI } from '../src/lib/notes.js';
 
 describe('targetSemi', () => {
   it('調号なしは白鍵の半音数', () => {
-    expect(targetSemi({ clef: 'treble', noteIndex: 0, key: 0, accidental: 0 })).toBe(0);  // 低いド
+    expect(targetSemi({ clef: 'treble', noteIndex: 0, key: 0, accidental: 0 })).toBe(0); // 低いド
     expect(targetSemi({ clef: 'treble', noteIndex: 7, key: 0, accidental: 0 })).toBe(12); // 高いド
   });
 

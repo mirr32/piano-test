@@ -11,7 +11,7 @@ interface QuizState {
 
 const state: QuizState = {
   currentNote: null,
-  questionCount: 0
+  questionCount: 0,
 };
 
 const staffElement = getElement<SVGSVGElement>('#staff');
@@ -25,7 +25,7 @@ const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 16,
   staffTop: 50,
   staffLeft: 50,
-  staffWidth: 260
+  staffWidth: 260,
 };
 
 const renderNote = (note: QuizNote): void => {
@@ -39,7 +39,7 @@ const renderNote = (note: QuizNote): void => {
   renderClef(staffElement, {
     symbol: config.clef,
     x: 10,
-    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3
+    y: STAFF_LAYOUT.staffTop + STAFF_LAYOUT.lineSpacing * 3,
   });
 
   const noteHead = createSVGElement('ellipse', {
@@ -47,7 +47,7 @@ const renderNote = (note: QuizNote): void => {
     cy: y,
     rx: 10,
     ry: 7,
-    fill: STAFF_INK
+    fill: STAFF_INK,
   });
   staffElement.appendChild(noteHead);
 
@@ -58,7 +58,7 @@ const renderNote = (note: QuizNote): void => {
     y1: y,
     y2: y + stemDirection * 36,
     stroke: STAFF_INK,
-    'stroke-width': '2'
+    'stroke-width': '2',
   });
   staffElement.appendChild(stem);
 
@@ -67,7 +67,7 @@ const renderNote = (note: QuizNote): void => {
       x: STAFF_LAYOUT.staffLeft + STAFF_LAYOUT.staffWidth / 2 - 30,
       y: y + 5,
       'font-size': '24',
-      fill: STAFF_INK
+      fill: STAFF_INK,
     });
     accidental.textContent = note.accidental;
     staffElement.appendChild(accidental);
@@ -109,10 +109,8 @@ const handleAnswer = (spelled: string): void => {
   setButtonsDisabled(true);
   const isCorrect = checkAnswer(spelled, state.currentNote);
   updateStatus(
-    isCorrect
-      ? '正解！'
-      : `不正解です。正しい答えは「${state.currentNote.spelled}」です。`,
-    isCorrect ? 'correct' : 'incorrect'
+    isCorrect ? '正解！' : `不正解です。正しい答えは「${state.currentNote.spelled}」です。`,
+    isCorrect ? 'correct' : 'incorrect',
   );
 };
 
