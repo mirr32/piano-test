@@ -4,22 +4,12 @@ import { store, bestScoreKey, parseBestScore } from './lib/storage.js';
 import { tone, setSoundEnabled, isSoundEnabled } from './lib/audio.js';
 import { pen, handLoop, checkMark } from './lib/annotations.js';
 import { prefersReducedMotion } from './lib/motion.js';
-import {
-  CLEFS,
-  NOTES,
-  WHITE_SEMI,
-  BLACK_KEYS,
-  MODES,
-  KEY_SEMI,
-  symbolOf,
-  SHARP_STEP,
-  MAX_KEY,
-  type Mode,
-} from './lib/notes.js';
+import { CLEFS, NOTES, WHITE_SEMI, MODES, KEY_SEMI, symbolOf, SHARP_STEP, MAX_KEY, type Mode } from './lib/notes.js';
 import { pointsFor } from './lib/scoring.js';
 import { BOTTOM, ROUND, NOTE_X, STAFF_W, posOf, yOf, type Question } from './lib/staff2.js';
 import { drawStaff, type SigItem } from './lib/staff-view.js';
-import { targetSemi, freqOf, fullName, qName, qLabel, semiName, fmtSec } from './lib/pitch.js';
+import { createKeyboard } from './lib/keyboard.js';
+import { targetSemi, freqOf, qName, qLabel, semiName, fmtSec } from './lib/pitch.js';
 import { feedbackFor } from './lib/feedback.js';
 import { makeQueue } from './lib/quiz2-logic.js';
 
@@ -52,49 +42,10 @@ soundButton.addEventListener('click', () => {
 });
 
 // ---------- 鍵盤 ----------
-const keyBySemi: Record<number, HTMLButtonElement> = {};
-NOTES.forEach((noteDef, i) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'key';
-  button.textContent = noteDef.name;
-  button.setAttribute('aria-label', fullName(i));
-  button.addEventListener('click', () => answer(WHITE_SEMI[i]));
-  keysElement.appendChild(button);
-  keyBySemi[WHITE_SEMI[i]] = button;
-});
-for (const blackKey of BLACK_KEYS) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'black';
-  button.style.left = `calc(100% * ${blackKey.after} / 8)`;
-  button.addEventListener('click', () => answer(blackKey.semi));
-  keysElement.appendChild(button);
-  keyBySemi[blackKey.semi] = button;
-}
-
-// 黒鍵：♯と♭モードのときだけ答えに使う。名前は調号に合わせて♯か♭で表示
-const setBlackKeys = (enabled: boolean, key: number): void => {
-  for (const blackKey of BLACK_KEYS) {
-    const button = keyBySemi[blackKey.semi];
-    button.disabled = !enabled;
-    button.tabIndex = enabled ? 0 : -1;
-    button.toggleAttribute('aria-hidden', !enabled);
-    button.replaceChildren();
-    if (!enabled) {
-      button.removeAttribute('aria-label');
-      continue;
-    }
-    const [base, sym] = key < 0 ? blackKey.flat : blackKey.sharp;
-    const baseSpan = document.createElement('span');
-    baseSpan.textContent = base;
-    const symSpan = document.createElement('span');
-    symSpan.className = 'sym';
-    symSpan.textContent = sym;
-    button.append(baseSpan, symSpan);
-    button.setAttribute('aria-label', base + sym);
-  }
-};
+// answer はこの位置ではまだ const 宣言前。クリック時（モジュール評価後）には初期化済みなので、
+// 直接 answer を渡さず矢印関数で包んで TDZ を避ける。
+const keyboard = createKeyboard(keysElement, (semi) => answer(semi));
+const { keyBySemi, setBlackKeys } = keyboard;
 
 // ---------- 進行 ----------
 let mode: Mode = MODES.includes(store.get('onpu-mode') as Mode) ? (store.get('onpu-mode') as Mode) : 'treble';
