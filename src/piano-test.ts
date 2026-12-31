@@ -1,5 +1,6 @@
 import { createSvg } from './lib/svg.js';
 import { getElement } from './lib/dom.js';
+import { store, bestScoreKey, parseBestScore } from './lib/storage.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
   CLEFS,
@@ -51,24 +52,6 @@ const accButtons = [...document.querySelectorAll<HTMLButtonElement>('.acc-toggle
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const show = (node: Element, on: boolean) => node.toggleAttribute('hidden', !on);
-
-// ---------- store ----------
-const store = {
-  get(key: string): string | null {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set(key: string, value: string): void {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      /* ignore */
-    }
-  },
-};
 
 // ---------- 譜面 ----------
 interface SigItem {
@@ -626,9 +609,8 @@ const showResult = (): void => {
   const misses = results.filter((result) => !result.isCorrect);
 
   // 自己ベストは「記号 × 調号の組み合わせ」ごと
-  const bestKey = `onpu-best-${mode}${sharpOn ? '-sharp' : ''}${flatOn ? '-flat' : ''}`;
-  const prevRaw = store.get(bestKey);
-  const prev = prevRaw === null ? null : Number(prevRaw);
+  const bestKey = bestScoreKey(mode, { sharpOn, flatOn });
+  const prev = parseBestScore(store.get(bestKey));
   const isNewBest = prev === null || score > prev;
   if (isNewBest) store.set(bestKey, String(score));
 
