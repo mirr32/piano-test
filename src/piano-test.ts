@@ -1,4 +1,4 @@
-import { createSVGElement, type SVGAttributes } from './lib/svg.js';
+import { createSvg } from './lib/svg.js';
 import { getElement } from './lib/dom.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
@@ -37,16 +37,6 @@ import { targetSemi, freqOf, fullName, qName, qLabel, semiName, fmtSec } from '.
 import { makeQueue } from './lib/quiz2-logic.js';
 
 // ---------- DOM ----------
-const createSvg = <TTag extends keyof SVGElementTagNameMap>(
-  tag: TTag,
-  attrs: SVGAttributes = {},
-  parent?: Element,
-): SVGElementTagNameMap[TTag] => {
-  const element = createSVGElement(tag, attrs);
-  if (parent) parent.appendChild(element);
-  return element;
-};
-
 const staffElement = getElement<SVGSVGElement>('#staff');
 const msgElement = getElement<HTMLElement>('#msg');
 const keysElement = getElement<HTMLElement>('#keys');
